@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Soberano Territorial - Gestión de Territorios</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f8f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary-fixed": "#001849",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#093cab",
+                        "outline": "#737780",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fb",
+                        "on-primary-fixed": "#00164f",
+                        "tertiary-fixed": "#dae2ff",
+                        "background": "#f8f9fb",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#3056c4",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-surface-variant": "#43474f",
+                        "secondary-fixed": "#ffdad5",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#002a84",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-container": "#dd3123",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed": "#410000",
+                        "surface-container": "#eceef0",
+                        "on-primary-container": "#7796ff",
+                        "tertiary": "#001a4e",
+                        "tertiary-fixed-dim": "#b2c5ff",
+                        "on-background": "#191c1e",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-dim": "#d8dadc",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#2d447f",
+                        "outline-variant": "#c3c6d1",
+                        "on-secondary-fixed-variant": "#930001",
+                        "secondary": "#b8120b",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-container": "#16306a",
+                        "primary": "#001855",
+                        "on-tertiary-container": "#839adb",
+                        "primary-fixed": "#dce1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fb; }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="flex flex-col fixed left-0 top-0 h-full p-6 bg-[#f2f4f6]/90 dark:bg-slate-950/90 backdrop-blur-md h-screen w-72 border-r-0 z-40 transition-all duration-300">
+<div class="mb-10 flex items-center gap-3">
+<img alt="Escudo Nacional de Paraguay" class="w-10 h-10 object-contain" data-alt="Official coat of arms of Paraguay with high-end gold embroidery texture on a clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnMPYU0SaNaDoLO4TgNCiHD1DxjvObvi_NhkyahkHBhQ7pdYLMSjEIpELcw3soySgIw0BV9IbEK8GJBY0vGD6zP_nbEuLKE9dLcyx_in00NySKAlmHijMsNIupUZB1IhdXcyayJS-lm922NIHu-5KUd9YJqAnYreEGuYVOa_cLNsKSj8ENHzeR3nG9gcwXQThnCQoKWN_u3Z8qOe91ItVUJTno43X1NPPB1xkVoj-SWZYcTlSBMGy_CWayOSwLkcec1x9NyYI97R2l"/>
+<div>
+<h1 class="text-lg font-black text-[#001855] dark:text-white font-headline tracking-tighter leading-tight">Archivo Soberano</h1>
+<p class="font-inter text-[0.65rem] uppercase tracking-widest text-slate-500">Gestión Territorial</p>
+</div>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 font-inter text-[0.875rem] uppercase tracking-wider hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-[#001855] dark:text-white font-bold shadow-sm font-inter text-[0.875rem] uppercase tracking-wider transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span>Territorios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 font-inter text-[0.875rem] uppercase tracking-wider hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Referentes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 font-inter text-[0.875rem] uppercase tracking-wider hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="contacts">contacts</span>
+<span>Padrón</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 font-inter text-[0.875rem] uppercase tracking-wider hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Reportes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 font-inter text-[0.875rem] uppercase tracking-wider hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Gestión Administrativa</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-200/50 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 font-inter text-[0.875rem] uppercase tracking-wider hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 flex-grow min-h-screen flex flex-col">
+<!-- TopAppBar Shell -->
+<header class="flex justify-between items-center w-full px-8 py-3 sticky top-0 z-50 bg-[#f8f9fb] dark:bg-slate-900 duration-200 ease-in-out">
+<div class="flex items-center gap-4">
+<div class="h-8 w-[2px] bg-primary"></div>
+<h2 class="text-xl font-bold tracking-tighter text-[#001855] dark:text-white font-headline">GESTIÓN DE TERRITORIOS</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-lg" data-icon="search">search</span>
+</span>
+<input class="bg-surface-container-low border-none text-sm px-10 py-2 w-64 focus:ring-1 focus:ring-primary placeholder:text-slate-400 transition-all" placeholder="Buscar circuito o zona..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:bg-[#f2f4f6] dark:hover:bg-slate-800 p-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-500 hover:bg-[#f2f4f6] dark:hover:bg-slate-800 p-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="text-xs font-bold text-primary">ADMIN_CENTRAL</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">Sede Central Asunción</p>
+</div>
+<div class="h-10 w-10 bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="person">person</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8 space-y-8 max-w-[1600px]">
+<!-- Bento Layout: Stats and Actions -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Action Card -->
+<div class="col-span-12 lg:col-span-4 bg-primary text-white p-8 flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-label-md uppercase tracking-[0.2em] font-semibold opacity-70 mb-2">Operativa</h3>
+<p class="text-2xl font-light leading-tight">Mando de Control y Despliegue Territorial Nacional</p>
+</div>
+<div class="mt-12 space-y-3 relative z-10">
+<button class="w-full bg-white text-primary font-bold py-4 px-6 flex items-center justify-between group hover:bg-surface-container-high transition-all">
+<span>CREAR NUEVO TERRITORIO</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="add_location">add_location</span>
+</button>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-primary-container text-on-primary-container font-bold py-3 px-4 flex items-center justify-center gap-2 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+<span class="text-xs tracking-wider">EDITAR</span>
+</button>
+<button class="bg-primary-container text-on-primary-container font-bold py-3 px-4 flex items-center justify-center gap-2 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="swap_horiz">swap_horiz</span>
+<span class="text-xs tracking-wider">REASIGNAR</span>
+</button>
+</div>
+</div>
+<!-- Sovereign Texture Overlay -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+</div>
+<!-- KPI Cards Section -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-3 gap-6">
+<div class="bg-white p-6 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.03)] border-b-2 border-primary/10">
+<div class="flex justify-between items-start">
+<span class="text-[0.65rem] font-black uppercase tracking-widest text-slate-400">Total Afiliados</span>
+<span class="material-symbols-outlined text-primary/30" data-icon="group">group</span>
+</div>
+<div>
+<p class="text-4xl font-black text-primary tracking-tighter">1.428.092</p>
+<p class="text-xs text-green-600 mt-1 flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
+                                +2.4% vs mes anterior
+                            </p>
+</div>
+</div>
+<div class="bg-white p-6 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.03)] border-b-2 border-primary/10">
+<div class="flex justify-between items-start">
+<span class="text-[0.65rem] font-black uppercase tracking-widest text-slate-400">Cobertura Nacional</span>
+<span class="material-symbols-outlined text-primary/30" data-icon="map">map</span>
+</div>
+<div>
+<p class="text-4xl font-black text-primary tracking-tighter">84.2%</p>
+<div class="w-full bg-slate-100 h-1 mt-4">
+<div class="bg-primary h-full w-[84%]"></div>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.03)] border-b-2 border-secondary/10">
+<div class="flex justify-between items-start">
+<span class="text-[0.65rem] font-black uppercase tracking-widest text-slate-400">Zonas en Alerta</span>
+<span class="material-symbols-outlined text-secondary/30" data-icon="warning">warning</span>
+</div>
+<div>
+<p class="text-4xl font-black text-secondary tracking-tighter">12</p>
+<p class="text-xs text-slate-500 mt-1 font-medium italic">Requieren reasignación inmediata</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area: Map and Table -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Heatmap Section -->
+<div class="col-span-12 xl:col-span-5 space-y-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="text-sm font-bold uppercase tracking-widest text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="layers">layers</span>
+                            Mapa de Calor: Cobertura Territorial
+                        </h3>
+<div class="flex gap-2">
+<div class="flex items-center gap-1 text-[10px] text-slate-500 uppercase font-bold">
+<div class="w-2 h-2 bg-secondary"></div> &lt; 30%
+                            </div>
+<div class="flex items-center gap-1 text-[10px] text-slate-500 uppercase font-bold">
+<div class="w-2 h-2 bg-yellow-400"></div> 30-70%
+                            </div>
+<div class="flex items-center gap-1 text-[10px] text-slate-500 uppercase font-bold">
+<div class="w-2 h-2 bg-primary"></div> &gt; 70%
+                            </div>
+</div>
+</div>
+<div class="h-[600px] bg-slate-200 relative group overflow-hidden border border-slate-200">
+<img alt="Mapa de Paraguay" class="w-full h-full object-cover grayscale opacity-80" data-alt="Detailed monochromatic topographical map of Paraguay with stylized geometric overlay representing administrative territories and heat mapping color nodes" data-location="Paraguay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt8BGC3W4K9AiGgtT78E85IFzBZVc3SINX71bkMyr7HnHiUoxfJKXZDzcAHdEXuEoCgW1ZHADsSKuz5NNyHFe_804SWGO0UZjISlqEf-wHJam59DDfg48L8d6qFmD2C48MBpLFhxKcrn3NL3JybsRTvuRptHLb54sWTLN9-8x7_rdmfNfuioBHa5xt0caT0XVEftVkE4ZFKZWKDbZ-fW6ie7dbJyrykrsp3qS_8wetFc_OwHJW6cxQpJF0kM6Rz4twuyzIgudCxcFc"/>
+<!-- Mock Heatmap Nodes -->
+<div class="absolute top-1/4 left-1/3 w-32 h-32 bg-primary/40 rounded-full blur-3xl animate-pulse"></div>
+<div class="absolute top-1/2 left-1/2 w-48 h-48 bg-primary/60 rounded-full blur-3xl"></div>
+<div class="absolute bottom-1/4 right-1/4 w-24 h-24 bg-secondary/40 rounded-full blur-2xl"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent pointer-events-none"></div>
+<!-- Floating Legend Overlay -->
+<div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md p-4 shadow-xl text-[10px] space-y-2 border border-slate-100">
+<p class="font-bold border-b border-slate-200 pb-1 uppercase tracking-tighter text-primary">Detalle de Región</p>
+<div class="flex justify-between gap-8">
+<span class="text-slate-500">Asunción &amp; Central</span>
+<span class="font-black text-primary">94.8%</span>
+</div>
+<div class="flex justify-between gap-8">
+<span class="text-slate-500">Alto Paraná</span>
+<span class="font-black text-primary">81.2%</span>
+</div>
+<div class="flex justify-between gap-8">
+<span class="text-slate-500">Boquerón (Chaco)</span>
+<span class="font-black text-secondary">24.5%</span>
+</div>
+</div>
+<div class="absolute top-6 right-6 flex flex-col gap-2">
+<button class="bg-white w-10 h-10 flex items-center justify-center shadow-lg hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined" data-icon="add">add</span></button>
+<button class="bg-white w-10 h-10 flex items-center justify-center shadow-lg hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined" data-icon="remove">remove</span></button>
+<button class="bg-white w-10 h-10 flex items-center justify-center shadow-lg hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined" data-icon="my_location">my_location</span></button>
+</div>
+</div>
+</div>
+<!-- Table Section -->
+<div class="col-span-12 xl:col-span-7 space-y-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="text-sm font-bold uppercase tracking-widest text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="list_alt">list_alt</span>
+                            Listado Detallado de Circuitos y Zonas
+                        </h3>
+<div class="flex items-center gap-4">
+<select class="bg-transparent border-none text-[10px] font-black uppercase tracking-widest text-slate-500 focus:ring-0 cursor-pointer">
+<option>Filtrar por Departamento</option>
+</select>
+<span class="text-slate-300">|</span>
+<button class="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span> EXPORTAR
+                            </button>
+</div>
+</div>
+<div class="bg-white overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest">
+<th class="px-6 py-4 text-[0.65rem] font-black uppercase tracking-widest text-on-surface-variant">Nombre del Territorio</th>
+<th class="px-6 py-4 text-[0.65rem] font-black uppercase tracking-widest text-on-surface-variant">Afiliados</th>
+<th class="px-6 py-4 text-[0.65rem] font-black uppercase tracking-widest text-on-surface-variant">Responsable Asignado</th>
+<th class="px-6 py-4 text-[0.65rem] font-black uppercase tracking-widest text-on-surface-variant">Cobertura</th>
+<th class="px-6 py-4 text-[0.65rem] font-black uppercase tracking-widest text-on-surface-variant">Estado</th>
+<th class="px-6 py-4 text-[0.65rem] font-black uppercase tracking-widest text-on-surface-variant text-center">...</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<p class="text-sm font-bold text-primary">Circuito 01 - Recoleta</p>
+<p class="text-[10px] text-slate-400 font-medium">Asunción, Distrito Capital</p>
+</td>
+<td class="px-6 py-4 font-inter text-sm tabular-nums text-slate-600">42.105</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 bg-slate-200 rounded-full flex items-center justify-center text-[10px] font-bold text-slate-600">LR</div>
+<p class="text-xs font-semibold text-slate-700">Abg. Luis Rodríguez</p>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex-grow bg-slate-100 h-1.5 w-16">
+<div class="bg-green-500 h-full w-[92%]"></div>
+</div>
+<span class="text-xs font-bold text-slate-600">92%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 text-[10px] font-black bg-green-50 text-green-700 uppercase tracking-tighter border border-green-100">ÓPTIMO</span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-slate-300 group-hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<p class="text-sm font-bold text-primary">Circuito 12 - Lambaré</p>
+<p class="text-[10px] text-slate-400 font-medium">Central</p>
+</td>
+<td class="px-6 py-4 font-inter text-sm tabular-nums text-slate-600">38.920</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 bg-slate-200 rounded-full flex items-center justify-center text-[10px] font-bold text-slate-600">MS</div>
+<p class="text-xs font-semibold text-slate-700">Dra. Marta Sosa</p>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex-grow bg-slate-100 h-1.5 w-16">
+<div class="bg-primary h-full w-[68%]"></div>
+</div>
+<span class="text-xs font-bold text-slate-600">68%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 text-[10px] font-black bg-blue-50 text-blue-700 uppercase tracking-tighter border border-blue-100">ESTABLE</span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-slate-300 group-hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<p class="text-sm font-bold text-primary">Zona 04 - Filadelfia</p>
+<p class="text-[10px] text-slate-400 font-medium">Boquerón</p>
+</td>
+<td class="px-6 py-4 font-inter text-sm tabular-nums text-slate-600">12.440</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-black text-secondary italic uppercase tracking-tighter">SIN RESPONSABLE</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex-grow bg-slate-100 h-1.5 w-16">
+<div class="bg-secondary h-full w-[24%]"></div>
+</div>
+<span class="text-xs font-bold text-slate-600">24%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 text-[10px] font-black bg-red-50 text-red-700 uppercase tracking-tighter border border-red-100">ALERTA</span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-slate-300 group-hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<p class="text-sm font-bold text-primary">Circuito 05 - Ciudad del Este</p>
+<p class="text-[10px] text-slate-400 font-medium">Alto Paraná</p>
+</td>
+<td class="px-6 py-4 font-inter text-sm tabular-nums text-slate-600">65.800</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 bg-slate-200 rounded-full flex items-center justify-center text-[10px] font-bold text-slate-600">CG</div>
+<p class="text-xs font-semibold text-slate-700">Ing. Carlos Giménez</p>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex-grow bg-slate-100 h-1.5 w-16">
+<div class="bg-primary h-full w-[78%]"></div>
+</div>
+<span class="text-xs font-bold text-slate-600">78%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 text-[10px] font-black bg-blue-50 text-blue-700 uppercase tracking-tighter border border-blue-100">ESTABLE</span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-slate-300 group-hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<p class="text-sm font-bold text-primary">Zona 09 - Coronel Oviedo</p>
+<p class="text-[10px] text-slate-400 font-medium">Caaguazú</p>
+</td>
+<td class="px-6 py-4 font-inter text-sm tabular-nums text-slate-600">29.115</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 bg-slate-200 rounded-full flex items-center justify-center text-[10px] font-bold text-slate-600">AF</div>
+<p class="text-xs font-semibold text-slate-700">Lic. Ana Franco</p>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex-grow bg-slate-100 h-1.5 w-16">
+<div class="bg-yellow-400 h-full w-[45%]"></div>
+</div>
+<span class="text-xs font-bold text-slate-600">45%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 text-[10px] font-black bg-yellow-50 text-yellow-700 uppercase tracking-tighter border border-yellow-100">BAJO RIESGO</span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-slate-300 group-hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Shell -->
+<div class="px-6 py-4 bg-surface-container-low flex items-center justify-between">
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Mostrando 5 de 158 territorios</p>
+<div class="flex gap-1">
+<button class="p-1 text-slate-400 hover:text-primary"><span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span></button>
+<button class="w-6 h-6 flex items-center justify-center text-[10px] font-bold bg-primary text-white">1</button>
+<button class="w-6 h-6 flex items-center justify-center text-[10px] font-bold text-slate-600 hover:bg-slate-200">2</button>
+<button class="w-6 h-6 flex items-center justify-center text-[10px] font-bold text-slate-600 hover:bg-slate-200">3</button>
+<button class="p-1 text-slate-400 hover:text-primary"><span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-6 py-2 flex justify-between items-center z-50">
+<button class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter mt-1">Territorios</span>
+</button>
+<button class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter mt-1">Panel</span>
+</button>
+<button class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter mt-1">Gente</span>
+</button>
+<button class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter mt-1">Datos</span>
+</button>
+</nav>
+</body></html>

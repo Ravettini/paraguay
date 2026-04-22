@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f8f9fb",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary-fixed": "#001849",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#093cab",
+                    "outline": "#737780",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-high": "#e6e8ea",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9fb",
+                    "on-primary-fixed": "#00164f",
+                    "tertiary-fixed": "#dae2ff",
+                    "background": "#f8f9fb",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#3056c4",
+                    "secondary-fixed-dim": "#ffb4a8",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "on-surface-variant": "#43474f",
+                    "secondary-fixed": "#ffdad5",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#002a84",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e0e3e5",
+                    "secondary-container": "#dd3123",
+                    "on-surface": "#191c1e",
+                    "on-secondary-fixed": "#410000",
+                    "surface-container": "#eceef0",
+                    "on-primary-container": "#7796ff",
+                    "tertiary": "#001a4e",
+                    "tertiary-fixed-dim": "#b2c5ff",
+                    "on-background": "#191c1e",
+                    "inverse-primary": "#b6c4ff",
+                    "surface-dim": "#d8dadc",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#fffbff",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary-fixed-variant": "#2d447f",
+                    "outline-variant": "#c3c6d1",
+                    "on-secondary-fixed-variant": "#930001",
+                    "secondary": "#b8120b",
+                    "inverse-on-surface": "#eff1f3",
+                    "tertiary-container": "#16306a",
+                    "primary": "#001855",
+                    "on-tertiary-container": "#839adb",
+                    "primary-fixed": "#dce1ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sovereign-gradient {
+            background: linear-gradient(135deg, #001855 0%, #002a84 100%);
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-8 py-3 sticky top-0 z-50 bg-[#f8f9fb] dark:bg-slate-900 duration-200 ease-in-out">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tighter text-[#001855] dark:text-white">Soberano Territorial</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-8 font-inter tracking-tight text-sm">
+<a class="text-slate-500 hover:bg-[#f2f4f6] px-3 py-1 transition-colors" href="#">Dashboard</a>
+<a class="text-[#001855] font-semibold border-b-2 border-[#001855] px-3 py-1" href="#">Territorios</a>
+<a class="text-slate-500 hover:bg-[#f2f4f6] px-3 py-1 transition-colors" href="#">Referentes</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer p-2 hover:bg-[#f2f4f6] transition-colors">notifications</span>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer p-2 hover:bg-[#f2f4f6] transition-colors">filter_list</span>
+<img alt="Avatar del Administrador" class="w-8 h-8 rounded-full border border-outline-variant/20" data-alt="Professional portrait of a male government administrator in a clean office environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPpsoIUVAMfmL83EJ1BW1GNp4Fn7zFldiJ4qB6eHkaP_F0zywbIKXpnwu6M0s1x-DPpZw7NwD_yqX0XHkxpofjDiQK3-fo3nBlOnaBZ19CZ9ykir5-_oaSKOFoyxqSXl7wtBVOWnMR2VrhuCjN757E4BrAtMJ3Ro5SGU21kUD3fnJ7uGpGVb4YVKsrUCj5vHl-wsT7_k6hZTenaHLyQJ0pmAgAQv3U35cXu_22Omk0e-gz4fF3UgpyLCTfRLz7XG26DnIXaFMXAJ8Z"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-64px)]">
+<!-- SideNavBar -->
+<aside class="flex flex-col fixed left-0 top-[64px] h-[calc(100vh-64px)] w-72 p-6 bg-[#f2f4f6]/90 backdrop-blur-md transition-all duration-300 z-40 hidden md:flex">
+<div class="mb-10 flex flex-col items-center">
+<img alt="Escudo Nacional de Paraguay" class="w-16 h-16 mb-4 object-contain" data-alt="Official gold embossed seal or crest of Paraguay representing national sovereignty on a clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPnO8ZWDbqqKmpmG949AaJ5y0QF7-UYgryjK-QnH0zdZXRDqHxC_OJDaC1JRA1b1SC6Jr0bZDjtb-eBNasqAgpCw-72aKgnnWzu11bRu5Y48CUJ9cWRnQA1N4oEsEmesLW0goUbE6Qc83Rc20fOcuwZv7x6syF_rHGIhJ-_L2aoOG1KxU9AYZBbwFuUwLN40B0OZ0Hc0qtU2u5uSWbw5NG6U_kxoK0IJwseOAtimD7qLTV77tY8T-Uxo6wimGSjbrrt6EdFn__yJSf"/>
+<h2 class="text-lg font-black text-[#001855] tracking-tighter uppercase">Archivo Soberano</h2>
+<p class="text-[0.65rem] font-medium tracking-widest text-slate-500 uppercase">Gestión Territorial</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 font-inter text-[0.875rem] uppercase tracking-wider hover:bg-white/50 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white text-[#001855] font-bold shadow-sm font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">map</span>
+<span>Territorios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-white/50 transition-all font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Referentes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-white/50 transition-all font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">contacts</span>
+<span>Padrón</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-white/50 transition-all font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Reportes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-white/50 transition-all font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Gestión Administrativa</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/10 pt-4">
+<button class="flex items-center gap-3 w-full px-4 py-3 text-slate-600 hover:bg-white/50 transition-all font-inter text-[0.875rem] uppercase tracking-wider text-left">
+<span class="material-symbols-outlined">logout</span>
+<span>Cerrar Sesión</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-72 p-8 bg-surface">
+<div class="max-w-4xl mx-auto">
+<!-- Page Header -->
+<div class="mb-10">
+<nav class="flex text-xs uppercase tracking-[0.1em] text-outline font-medium mb-2 gap-2 items-center">
+<span>Territorios</span>
+<span class="material-symbols-outlined text-[10px]">chevron_right</span>
+<span class="text-primary font-bold">Registro de Visita</span>
+</nav>
+<h1 class="text-4xl font-extrabold tracking-tight text-primary leading-none">REGISTRO DE VISITA</h1>
+<p class="mt-4 text-on-surface-variant max-w-2xl leading-relaxed">Formulario operativo para la carga inmediata de interacciones territoriales. Complete los campos requeridos para oficializar el contacto en el Archivo Soberano.</p>
+</div>
+<!-- Form Section -->
+<div class="bg-surface-container-lowest p-10 shadow-sm border border-outline-variant/10">
+<form class="space-y-8">
+<!-- Header / Metadata Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 pb-8 border-b border-surface-container-high">
+<div class="space-y-2">
+<label class="block text-[0.65rem] font-bold uppercase tracking-widest text-outline">Fecha de Registro</label>
+<input class="w-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 py-3 px-4 text-on-surface text-sm" type="date" value="2023-10-27"/>
+</div>
+<div class="space-y-2">
+<label class="block text-[0.65rem] font-bold uppercase tracking-widest text-outline">Hora del Encuentro</label>
+<input class="w-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 py-3 px-4 text-on-surface text-sm" type="time" value="14:30"/>
+</div>
+</div>
+<!-- Operational Toggles -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 py-4">
+<div class="flex items-center justify-between p-6 bg-surface border-l-4 border-primary">
+<div>
+<h3 class="text-sm font-bold text-primary uppercase tracking-tight">¿Se realizó la visita?</h3>
+<p class="text-xs text-on-surface-variant mt-1">Confirmación de presencia física en territorio.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-6 py-2 bg-primary text-on-primary text-xs font-bold uppercase" type="button">SÍ</button>
+<button class="px-6 py-2 bg-surface-container-high text-on-surface text-xs font-bold uppercase hover:bg-surface-container-highest transition-colors" type="button">NO</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-6 bg-surface border-l-4 border-secondary">
+<div>
+<h3 class="text-sm font-bold text-primary uppercase tracking-tight">¿Hubo contacto?</h3>
+<p class="text-xs text-on-surface-variant mt-1">Interacción directa con el referente o ciudadano.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-6 py-2 bg-primary text-on-primary text-xs font-bold uppercase" type="button">SÍ</button>
+<button class="px-6 py-2 bg-surface-container-high text-on-surface text-xs font-bold uppercase hover:bg-surface-container-highest transition-colors" type="button">NO</button>
+</div>
+</div>
+</div>
+<!-- Categorization -->
+<div class="space-y-6">
+<div class="space-y-2">
+<label class="block text-[0.65rem] font-bold uppercase tracking-widest text-outline">Resultado de la Gestión</label>
+<select class="w-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 py-4 px-4 text-on-surface text-sm font-medium">
+<option>Seleccione un resultado...</option>
+<option selected="">Interesado / Favorable</option>
+<option>Ausente / No encontrado</option>
+<option>Rechazo / Oposición</option>
+<option>Pendiente de respuesta</option>
+<option>Información recolectada</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="block text-[0.65rem] font-bold uppercase tracking-widest text-outline">Observaciones de Campo</label>
+<textarea class="w-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 py-4 px-4 text-on-surface text-sm resize-none" placeholder="Describa brevemente los puntos clave de la interacción..." rows="5"></textarea>
+</div>
+<div class="space-y-2">
+<label class="block text-[0.65rem] font-bold uppercase tracking-widest text-outline">Próximo Paso / Compromiso</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-lg">event_repeat</span>
+<input class="w-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 py-4 pl-12 pr-4 text-on-surface text-sm font-semibold" placeholder="Ej: Nueva reunión el 15/11, Entrega de folletería..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Form Actions -->
+<div class="pt-10 flex flex-col md:flex-row gap-4 items-center justify-end">
+<button class="w-full md:w-auto px-10 py-5 bg-surface-container-highest text-on-surface text-xs font-bold uppercase tracking-[0.15em] hover:bg-surface-container-high transition-colors" type="button">
+                                Cancelar Registro
+                            </button>
+<button class="w-full md:w-auto px-12 py-5 border-2 border-primary text-primary text-xs font-black uppercase tracking-[0.15em] hover:bg-primary/5 transition-colors" type="button">
+                                Guardar y Siguiente
+                            </button>
+<button class="w-full md:w-auto px-12 py-5 sovereign-gradient text-on-primary text-xs font-black uppercase tracking-[0.2em] shadow-lg shadow-primary/20" type="submit">
+                                Guardar y Cerrar
+                            </button>
+</div>
+</form>
+</div>
+<!-- Auxiliary Data Panel -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-container-low p-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<div>
+<p class="text-[0.6rem] font-bold uppercase text-outline">Territorio Actual</p>
+<p class="text-xs font-bold text-primary">BARRIO SAN PABLO, ASUNCIÓN</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">person</span>
+<div>
+<p class="text-[0.6rem] font-bold uppercase text-outline">Operador de Campo</p>
+<p class="text-xs font-bold text-primary">DANIEL VILLALBA (ID: 0492)</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">history</span>
+<div>
+<p class="text-[0.6rem] font-bold uppercase text-outline">Última Gestión</p>
+<p class="text-xs font-bold text-primary">HACE 45 DÍAS (AUSENTE)</p>
+</div>
+</div>
+</div>
+<!-- Legal Footer Note -->
+<div class="mt-12 text-center">
+<p class="text-[0.65rem] text-outline font-medium tracking-wide uppercase italic">
+                        La veracidad de estos datos es responsabilidad exclusiva del agente en territorio. <br/>
+                        Archivo Soberano © 2023 - Sistema de Gestión Territorial de la Nación.
+                    </p>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation (BottomNavBar) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-outline-variant/10 px-6 py-2 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 p-2 text-slate-500">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold uppercase">Inicio</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="text-[10px] font-bold uppercase">Territorios</span>
+</button>
+<div class="relative -top-6">
+<button class="w-14 h-14 sovereign-gradient rounded-full flex items-center justify-center text-white shadow-xl">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<button class="flex flex-col items-center gap-1 p-2 text-slate-500">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-[10px] font-bold uppercase">Gente</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-slate-500">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold uppercase">Más</span>
+</button>
+</nav>
+</body></html>

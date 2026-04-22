@@ -1,0 +1,298 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum RoleCode {
+  ADMIN
+  COORDINADOR
+  REFERENTE
+}
+
+enum IncidentType {
+  AFILIADO_SIN_ASIGNACION
+  CIRCUITO_SIN_COBERTURA
+  DIRECCION_INVALIDA
+  DIRECCION_INCOMPLETA
+  POSIBLE_DUPLICADO
+  SEGUIMIENTO_VENCIDO
+  INCONSISTENCIA_OPERATIVA
+}
+
+enum IncidentStatus {
+  ABIERTA
+  EN_REVISION
+  RESUELTA
+}
+
+enum ImportJobStatus {
+  PENDIENTE
+  PROCESANDO
+  COMPLETADA
+  ERROR
+}
+
+model Role {
+  id        String   @id @default(uuid())
+  code      RoleCode @unique
+  nombre    String
+  createdAt DateTime @default(now())
+  users     User[]
+}
+
+model User {
+  id              String    @id @default(uuid())
+  documento       String    @unique
+  email           String?   @unique
+  passwordHash    String
+  nombres         String
+  apellidos       String
+  activo          Boolean   @default(true)
+  roleId          String
+  role            Role      @relation(fields: [roleId], references: [id])
+  referenteProfile ReferenteProfile?
+  coordinatorTerritories CoordinatorTerritory[]
+  assignmentsAsReferente Assignment[] @relation("AssignmentReferente")
+  assignmentsCreated     Assignment[] @relation("AssignmentCreator")
+  interactionsRegistered Interaction[]
+  incidentsResolved      Incident[] @relation("IncidentResolver")
+  auditLogs              AuditLog[]
+  importJobs             ImportJob[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  deletedAt       DateTime?
+
+  @@index([documento])
+  @@index([roleId])
+}
+
+/// Perfil operativo del referente (carga y metadatos)
+model ReferenteProfile {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id])
+  codigoInterno   String?  @unique
+  notas           String?
+  maxCargaSugerida Int     @default(80)
+  activoEnCampo   Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Department {
+  id        String      @id @default(uuid())
+  codigo    String      @unique
+  nombre    String
+  territories Territory[]
+  createdAt DateTime    @default(now())
+}
+
+model Territory {
+  id           String   @id @default(uuid())
+  nombre       String
+  codigo       String   @unique
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+  zones        Zone[]
+  coordinators CoordinatorTerritory[]
+  interactions Interaction[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  deletedAt    DateTime?
+
+  @@index([departmentId])
+}
+
+model CoordinatorTerritory {
+  id           String    @id @default(uuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id])
+  territoryId  String
+  territory    Territory @relation(fields: [territoryId], references: [id])
+  createdAt    DateTime  @default(now())
+
+  @@unique([userId, territoryId])
+  @@index([territoryId])
+}
+
+model Zone {
+  id          String    @id @default(uuid())
+  nombre      String
+  codigo      String
+  territoryId String
+  territory   Territory @relation(fields: [territoryId], references: [id])
+  circuits    Circuit[]
+  incidents   Incident[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  @@unique([territoryId, codigo])
+  @@index([territoryId])
+}
+
+model Circuit {
+  id        String   @id @default(uuid())
+  nombre    String
+  codigo    String
+  zoneId    String
+  zone      Zone     @relation(fields: [zoneId], references: [id])
+  affiliates Affiliate[]
+  incidents Incident[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  @@unique([zoneId, codigo])
+  @@index([zoneId])
+}
+
+model StatusCatalog {
+  id        String   @id @default(uuid())
+  codigo    String   @unique
+  etiqueta  String
+  orden     Int      @default(0)
+  esFinal   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  affiliates Affiliate[]
+  interactions Interaction[]
+}
+
+model Affiliate {
+  id                 String    @id @default(uuid())
+  documento          String    @unique
+  nombres            String
+  apellidos          String
+  telefono           String?
+  circuitId          String
+  circuit            Circuit   @relation(fields: [circuitId], references: [id])
+  estadoActualId     String?
+  estadoActual       StatusCatalog? @relation(fields: [estadoActualId], references: [id])
+  ultimaInteraccionEn DateTime?
+  ultimaVisitaEn      DateTime?
+  latitud            Float?
+  longitud           Float?
+  prioridad          Int       @default(0)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  deletedAt          DateTime?
+  address            Address?
+  assignments        Assignment[]
+  interactions       Interaction[]
+  incidents          Incident[]
+
+  @@index([documento])
+  @@index([nombres, apellidos])
+  @@index([circuitId])
+  @@index([estadoActualId])
+}
+
+model Address {
+  id          String    @id @default(uuid())
+  affiliateId String    @unique
+  affiliate   Affiliate @relation(fields: [affiliateId], references: [id], onDelete: Cascade)
+  calle       String
+  barrio      String?
+  ciudad      String?
+  referencia  String?
+}
+
+/// Historial de asignaciones (activa: validTo null)
+model Assignment {
+  id              String    @id @default(uuid())
+  affiliateId     String
+  affiliate       Affiliate @relation(fields: [affiliateId], references: [id])
+  referenteUserId String
+  referente       User      @relation("AssignmentReferente", fields: [referenteUserId], references: [id])
+  creadoPorId     String?
+  creadoPor       User?     @relation("AssignmentCreator", fields: [creadoPorId], references: [id])
+  validFrom       DateTime  @default(now())
+  validTo         DateTime?
+  nota            String?
+  createdAt       DateTime  @default(now())
+
+  @@index([affiliateId, validTo])
+  @@index([referenteUserId, validTo])
+}
+
+/// Evento de campo: visita / contacto / resultado (inmutable salvo admin)
+model Interaction {
+  id                    String    @id @default(uuid())
+  affiliateId           String
+  affiliate             Affiliate @relation(fields: [affiliateId], references: [id])
+  registradoPorId       String
+  registradoPor         User      @relation(fields: [registradoPorId], references: [id])
+  territoryId           String?
+  territory             Territory? @relation(fields: [territoryId], references: [id])
+  visitado              Boolean
+  contactado            Boolean
+  ocurridoEn            DateTime
+  resultadoId           String
+  resultado             StatusCatalog @relation(fields: [resultadoId], references: [id])
+  observaciones         String?
+  proximoPaso           String?
+  seguimientoRequerido  Boolean   @default(false)
+  fechaSeguimiento      DateTime?
+  createdAt             DateTime  @default(now())
+
+  @@index([affiliateId, ocurridoEn])
+  @@index([registradoPorId])
+  @@index([ocurridoEn])
+}
+
+model Incident {
+  id             String         @id @default(uuid())
+  tipo           IncidentType
+  estado         IncidentStatus @default(ABIERTA)
+  titulo         String
+  descripcion    String?
+  affiliateId    String?
+  affiliate      Affiliate?     @relation(fields: [affiliateId], references: [id])
+  circuitId      String?
+  circuit        Circuit?       @relation(fields: [circuitId], references: [id])
+  zonaId         String?
+  zona           Zone?          @relation(fields: [zonaId], references: [id])
+  responsableId  String?
+  responsable    User?          @relation("IncidentResolver", fields: [responsableId], references: [id])
+  resueltaEn     DateTime?
+  observacionCierre String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([estado, tipo])
+  @@index([affiliateId])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id])
+  entidad    String
+  entidadId  String?
+  accion     String
+  cambios    Json?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entidad, entidadId])
+  @@index([actorId])
+  @@index([createdAt])
+}
+
+model ImportJob {
+  id          String          @id @default(uuid())
+  usuarioId   String
+  usuario     User            @relation(fields: [usuarioId], references: [id])
+  nombreArchivo String
+  estado      ImportJobStatus @default(PENDIENTE)
+  totalFilas  Int             @default(0)
+  exitosos    Int             @default(0)
+  errores     Json?
+  createdAt   DateTime        @default(now())
+  finalizadaEn DateTime?
+}

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f8f9fb",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary-fixed": "#001849",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#093cab",
+                    "outline": "#737780",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-high": "#e6e8ea",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9fb",
+                    "on-primary-fixed": "#00164f",
+                    "tertiary-fixed": "#dae2ff",
+                    "background": "#f8f9fb",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#3056c4",
+                    "secondary-fixed-dim": "#ffb4a8",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "on-surface-variant": "#43474f",
+                    "secondary-fixed": "#ffdad5",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#002a84",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e0e3e5",
+                    "secondary-container": "#dd3123",
+                    "on-surface": "#191c1e",
+                    "on-secondary-fixed": "#410000",
+                    "surface-container": "#eceef0",
+                    "on-primary-container": "#7796ff",
+                    "tertiary": "#001a4e",
+                    "tertiary-fixed-dim": "#b2c5ff",
+                    "on-background": "#191c1e",
+                    "inverse-primary": "#b6c4ff",
+                    "surface-dim": "#d8dadc",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#fffbff",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary-fixed-variant": "#2d447f",
+                    "outline-variant": "#c3c6d1",
+                    "on-secondary-fixed-variant": "#930001",
+                    "secondary": "#b8120b",
+                    "inverse-on-surface": "#eff1f3",
+                    "tertiary-container": "#16306a",
+                    "primary": "#001855",
+                    "on-tertiary-container": "#839adb",
+                    "primary-fixed": "#dce1ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sovereign-gradient {
+            background: linear-gradient(135deg, #001855 0%, #002a84 100%);
+        }
+        .zebra-striping div:nth-child(even) {
+            background-color: #f2f4f6;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="flex flex-col fixed left-0 top-0 h-full p-6 bg-[#f2f4f6]/90 backdrop-blur-md h-screen w-72 z-40 transition-all duration-300">
+<div class="mb-10 flex items-center gap-3">
+<div class="w-10 h-10 flex items-center justify-center bg-white rounded-lg shadow-sm">
+<img class="w-8 h-8" data-alt="Official National Shield of Paraguay in professional gold and blue heraldic style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5UE4CA1Qq7qNISlNRkSy2PxnGIDoWHcMXpluaUYo-Kx7wDoGidaIT_8ClbjqiMI_YABZ8XerGH07M_1cO2gvYEWTFYJ33z5MO_de-xhBmCXPhfu3eIiMLkSKQxG5nIiTDqkzIW5_uWjzKoiOwiU2aM4oE5tqdILo9Elm5_23tUqYpBDVyrgGyKmIT038ULtWtjIXrgCa8cynJqMzwwG64giQdVymCE_plCSCiVRuXcORGJFtqYJAwpjeY9vbpOmfNW-kcFOIeckPy"/>
+</div>
+<div>
+<h1 class="text-lg font-black text-[#001855] tracking-tighter">Archivo Soberano</h1>
+<p class="font-inter text-[0.65rem] uppercase tracking-[0.15em] text-slate-500">Gestión Territorial</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Dashboard Active -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white text-[#001855] font-bold shadow-sm transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-inter text-[0.875rem] uppercase tracking-wider">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-white/50 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span class="font-inter text-[0.875rem] uppercase tracking-wider">Territorios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-white/50 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span class="font-inter text-[0.875rem] uppercase tracking-wider">Referentes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-white/50 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined text-[20px]">contacts</span>
+<span class="font-inter text-[0.875rem] uppercase tracking-wider">Padrón</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-white/50 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="font-inter text-[0.875rem] uppercase tracking-wider">Reportes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-white/50 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-inter text-[0.875rem] uppercase tracking-wider">Gestión Administrativa</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-200 pt-6">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-white/50 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-inter text-[0.875rem] uppercase tracking-wider">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-72 min-h-screen">
+<!-- TopAppBar Shell -->
+<header class="flex justify-between items-center w-full px-8 py-4 sticky top-0 z-50 bg-[#f8f9fb] border-b border-surface-container-high">
+<div class="flex items-center gap-6">
+<h2 class="text-xl font-bold tracking-tighter text-[#001855]">Resumen Operativo</h2>
+<!-- Global Filters -->
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-sm">
+<span class="material-symbols-outlined text-sm text-slate-500">calendar_today</span>
+<span class="text-xs font-semibold text-slate-700">Julio 2024</span>
+<span class="material-symbols-outlined text-xs text-slate-400">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<input class="bg-surface-container-low border-none text-sm px-10 py-2 w-64 focus:ring-1 focus:ring-primary/20" placeholder="Buscar en el archivo..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-[18px]">search</span>
+</div>
+<button class="p-2 text-slate-500 hover:bg-surface-container-low transition-colors rounded-sm relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="text-sm font-bold text-primary">Dr. Argüello</p>
+<p class="text-[10px] uppercase tracking-widest text-slate-500">Administrador General</p>
+</div>
+<img class="w-10 h-10 bg-slate-200 rounded-lg" data-alt="Profile portrait of a professional male administrator in formal attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALpHtQeVFhcZ-u9un605kEw9wGZ9EqxHx-YQaW6fwT8GDiwlvsKZJLm4fuVGSyYAD9Da6spS6Kxj-Jnw0kKrzGgJQnQkUmy-gThWax-2FvCLPNYMB7n_jkniZUC4UREeZo58ITvbdtpCe-eXH_rmXLunb5wr0JmLwAlX0GSs89qgAy8CUdn5mtRsjMvXrw7AyVpAm41n3Z-1RzQtIJJj6oBKUOqVC7aUw4n8BGQQVj_87TtZ8t0FhUj9TBTwLhwM_ykNqhcZX5c8I8"/>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<!-- Alerts Banner -->
+<div class="flex gap-4 items-center">
+<div class="flex-1 bg-secondary-fixed text-on-secondary-fixed px-6 py-4 flex items-center justify-between shadow-sm border-l-4 border-secondary">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">warning</span>
+<p class="text-sm font-medium"><span class="font-bold">Alerta Operativa:</span> 3 circuitos sin referentes asignados en la Zona Norte.</p>
+</div>
+<button class="text-xs font-bold uppercase tracking-widest underline">Gestionar Ahora</button>
+</div>
+<div class="flex-1 bg-surface-container-highest text-on-surface px-6 py-4 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">history</span>
+<p class="text-sm font-medium"><span class="font-bold">Pendientes:</span> 20 gestiones territoriales vencidas detectadas.</p>
+</div>
+<button class="text-xs font-bold uppercase tracking-widest underline">Ver Listado</button>
+</div>
+</div>
+<!-- KPIs Section: Bento Style -->
+<div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+<div class="bg-surface-container-lowest p-6 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'wght' 700;">groups</span>
+</div>
+<p class="label-sm text-slate-500 uppercase tracking-widest font-semibold text-[10px]">Referentes Activos</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-extrabold text-primary">1,248</h3>
+<span class="text-xs font-bold text-green-600">+12</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'wght' 700;">person_add</span>
+</div>
+<p class="label-sm text-slate-500 uppercase tracking-widest font-semibold text-[10px]">Afiliados Asignados</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-extrabold text-primary">45,021</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'wght' 700;">location_on</span>
+</div>
+<p class="label-sm text-slate-500 uppercase tracking-widest font-semibold text-[10px]">Afiliados Visitados</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-extrabold text-primary">31,890</h3>
+<span class="text-xs font-bold text-slate-400">/ 45k</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'wght' 700;">call</span>
+</div>
+<p class="label-sm text-slate-500 uppercase tracking-widest font-semibold text-[10px]">Tasa de Contacto</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-extrabold text-primary">70.8%</h3>
+<span class="text-xs font-bold text-green-600">↑ 2.4%</span>
+</div>
+</div>
+<div class="bg-primary p-6 shadow-sm flex flex-col justify-between h-32 sovereign-gradient">
+<p class="label-sm text-blue-200 uppercase tracking-widest font-semibold text-[10px]">Avance Territorial</p>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<h3 class="text-3xl font-extrabold text-white">68%</h3>
+<span class="text-[10px] text-blue-300 font-bold uppercase tracking-tighter">Meta 85%</span>
+</div>
+<div class="w-full bg-blue-900/50 h-1.5 rounded-full overflow-hidden">
+<div class="bg-white h-full w-[68%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Charts & Lists Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Chart: Avance por Semana -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-8 shadow-sm space-y-6">
+<div class="flex justify-between items-center">
+<div>
+<h4 class="text-lg font-bold text-primary tracking-tight">Avance de Gestión Semanal</h4>
+<p class="text-xs text-slate-500">Tendencia de contactos registrados en el último mes</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-surface-container-low text-[10px] font-bold uppercase tracking-widest text-primary">Líneas</button>
+<button class="px-3 py-1 hover:bg-surface-container-low text-[10px] font-bold uppercase tracking-widest text-slate-400">Barras</button>
+</div>
+</div>
+<!-- Mock Line Chart Area -->
+<div class="h-64 flex items-end justify-between gap-4 pt-10">
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full relative h-32 flex items-end">
+<div class="w-full bg-slate-100 h-full absolute top-0 rounded-sm opacity-50"></div>
+<div class="w-full bg-primary-container/40 h-[40%] relative group-hover:bg-primary-container/60 transition-all">
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary border-2 border-white rounded-full"></div>
+</div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">SEM 01</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full relative h-32 flex items-end">
+<div class="w-full bg-slate-100 h-full absolute top-0 rounded-sm opacity-50"></div>
+<div class="w-full bg-primary-container/40 h-[65%] relative group-hover:bg-primary-container/60 transition-all">
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary border-2 border-white rounded-full"></div>
+</div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">SEM 02</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full relative h-32 flex items-end">
+<div class="w-full bg-slate-100 h-full absolute top-0 rounded-sm opacity-50"></div>
+<div class="w-full bg-primary-container/40 h-[50%] relative group-hover:bg-primary-container/60 transition-all">
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary border-2 border-white rounded-full"></div>
+</div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">SEM 03</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full relative h-32 flex items-end">
+<div class="w-full bg-slate-100 h-full absolute top-0 rounded-sm opacity-50"></div>
+<div class="w-full bg-primary h-[85%] relative">
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary border-2 border-white rounded-full shadow-lg"></div>
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] px-2 py-1 font-bold whitespace-nowrap">8.4k Visitas</div>
+</div>
+</div>
+<span class="text-[10px] font-bold text-primary">HOY (SEM 04)</span>
+</div>
+</div>
+</div>
+<!-- Ranking de Circuitos -->
+<div class="bg-surface-container-lowest p-8 shadow-sm space-y-6">
+<h4 class="text-lg font-bold text-primary tracking-tight">Ranking de Circuitos</h4>
+<div class="space-y-5">
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-tighter">
+<span class="text-slate-700">01. Central - Lambaré</span>
+<span class="text-primary">94%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-green-500 w-[94%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-tighter">
+<span class="text-slate-700">02. Capital - La Encarnación</span>
+<span class="text-primary">88%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-green-500 w-[88%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-tighter">
+<span class="text-slate-700">03. Alto Paraná - CDE</span>
+<span class="text-primary">76%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[76%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-tighter">
+<span class="text-slate-700">04. Itapúa - Encarnación</span>
+<span class="text-primary">62%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[62%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-tighter">
+<span class="text-slate-700">05. Cordillera - Caacupé</span>
+<span class="text-primary">45%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[45%]"></div>
+</div>
+</div>
+</div>
+<button class="w-full py-3 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 border border-slate-100 hover:bg-slate-50 transition-colors">Ver Reporte Completo</button>
+</div>
+</div>
+<!-- Bottom Section: Map Context & Status Distribution -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+<!-- Distribution Chart (Circular-ish Representation) -->
+<div class="bg-surface-container-lowest p-8 shadow-sm space-y-6">
+<h4 class="text-lg font-bold text-primary tracking-tight">Estado de Contacto</h4>
+<div class="relative w-40 h-40 mx-auto">
+<svg class="w-full h-full rotate-[-90deg]" viewbox="0 0 36 36">
+<circle class="stroke-slate-100" cx="18" cy="18" fill="none" r="16" stroke-width="4"></circle>
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="70, 100" stroke-width="4"></circle>
+<circle class="stroke-primary-container" cx="18" cy="18" fill="none" r="16" stroke-dasharray="20, 100" stroke-dashoffset="-70" stroke-width="4"></circle>
+<circle class="stroke-secondary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="10, 100" stroke-dashoffset="-90" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-black text-primary">31k</span>
+<span class="text-[8px] uppercase font-bold text-slate-400">Total</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span> Visita Exitosa</div>
+<span class="font-bold">70%</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary-container"></span> Ausente</div>
+<span class="font-bold">20%</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span> Rechazado</div>
+<span class="font-bold">10%</span>
+</div>
+</div>
+</div>
+<!-- Geographic Context Mini Map -->
+<div class="lg:col-span-3 bg-surface-container-lowest p-8 shadow-sm relative overflow-hidden flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-lg font-bold text-primary tracking-tight">Focalización Territorial</h4>
+<div class="flex gap-4">
+<div class="text-right">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Zona Prioritaria</p>
+<p class="text-sm font-bold text-primary">Gran Asunción</p>
+</div>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-low relative border border-slate-100">
+<img class="w-full h-full object-cover opacity-80 mix-blend-multiply" data-alt="Satellite topographic map of central Paraguay with subtle blue data overlays and glowing territory borders" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaKHgjnIpySRuH57KzlNuRER7jix4oPkSCnbRsyWwFzrsSC165otkDjIyhWqgxU4bVFkoUfOdHivP7ErzB164oEjZivXBFWZUDCZmrxA97LtgsTVOCdNrLbxW2Syuw1OjLf8DUE9h4iBYvk4ld_MAgRF9GhMZXpYzdbnQbXPiwot9G5KTUVkBEAUQc2brYAk8BlFkfS3BcRFyiDO1LtpPkbwcDdiUAv0WgQwzPi_5WAslybvyXPaPQXcQn69AEP5xFPEGvkUk3ePih"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm p-4 space-y-3 shadow-md">
+<p class="text-[10px] font-black uppercase tracking-widest text-primary border-b border-slate-200 pb-2">Leyenda Operativa</p>
+<div class="flex items-center gap-2 text-[10px] font-bold text-slate-600">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> Cobertura Alta
+                            </div>
+<div class="flex items-center gap-2 text-[10px] font-bold text-slate-600">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span> Cobertura Media
+                            </div>
+<div class="flex items-center gap-2 text-[10px] font-bold text-slate-600">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Alerta de Vacancia
+                            </div>
+</div>
+<div class="absolute bottom-4 right-4 flex gap-2">
+<button class="bg-white p-2 shadow-md hover:bg-slate-50 transition-colors"><span class="material-symbols-outlined text-primary">zoom_in</span></button>
+<button class="bg-white p-2 shadow-md hover:bg-slate-50 transition-colors"><span class="material-symbols-outlined text-primary">zoom_out</span></button>
+<button class="bg-primary text-white px-4 py-2 shadow-md font-bold text-[10px] uppercase tracking-widest">Abrir Visor Territorial</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Administrative Text -->
+<footer class="px-8 py-6 border-t border-slate-200 flex justify-between items-center bg-white/50">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">© 2024 Archivo Soberano | Presidencia de la República del Paraguay</p>
+<div class="flex gap-6">
+<a class="text-[10px] font-bold text-primary uppercase tracking-widest hover:underline" href="#">Soporte Operativo</a>
+<a class="text-[10px] font-bold text-primary uppercase tracking-widest hover:underline" href="#">Auditoría de Datos</a>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB (Only for main administrative actions) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-sm shadow-xl flex items-center justify-center hover:scale-105 transition-transform sovereign-gradient group z-50">
+<span class="material-symbols-outlined text-[28px]">add</span>
+<div class="absolute right-16 bg-primary text-white px-4 py-2 text-[10px] font-bold uppercase tracking-widest whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Nueva Gestión de Campo</div>
+</button>
+</body></html>

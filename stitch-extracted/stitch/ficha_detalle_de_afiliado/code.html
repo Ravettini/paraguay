@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalle de Afiliado | Soberano Territorial</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f8f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary-fixed": "#001849",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#093cab",
+                        "outline": "#737780",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fb",
+                        "on-primary-fixed": "#00164f",
+                        "tertiary-fixed": "#dae2ff",
+                        "background": "#f8f9fb",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#3056c4",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-surface-variant": "#43474f",
+                        "secondary-fixed": "#ffdad5",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#002a84",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-container": "#dd3123",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed": "#410000",
+                        "surface-container": "#eceef0",
+                        "on-primary-container": "#7796ff",
+                        "tertiary": "#001a4e",
+                        "tertiary-fixed-dim": "#b2c5ff",
+                        "on-background": "#191c1e",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-dim": "#d8dadc",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#2d447f",
+                        "outline-variant": "#c3c6d1",
+                        "on-secondary-fixed-variant": "#930001",
+                        "secondary": "#b8120b",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-container": "#16306a",
+                        "primary": "#001855",
+                        "on-tertiary-container": "#839adb",
+                        "primary-fixed": "#dce1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-primary">
+<!-- Sidebar Navigation Shell -->
+<aside class="flex flex-col fixed left-0 top-0 h-full p-6 bg-[#f2f4f6]/90 dark:bg-slate-950/90 backdrop-blur-md h-screen w-72 border-r-0 z-40">
+<div class="flex items-center gap-3 mb-10">
+<div class="w-10 h-10 bg-primary flex items-center justify-center">
+<img alt="Escudo Nacional de Paraguay" class="w-8 h-8" data-alt="Official coat of arms of Paraguay featuring a star and palm branches in gold on a white background with a blue border" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5cKs81Ygt8ZFF4X1vR0kLphE_MTGloXa9rAkDv38yDcGPoW56eMYjFl7f8j45Oc9zJ3hleZuV5NJFt7ifJ3_Sf8sYw_jRoGrdZtvh9bVD9wn9Xp80YmkjWauPqeC0H5dGDTtU16oEWYw71V2QyD30f0K9WNXdn65icubt15jmGqtN6ZNvA-EkMEsALzAlc3kL93vduGHNanhOvweFCarG-VjK8toH6OZfYI5kM1C93JrxPI14on_icgC-VXBpl-6YEcXqiRN6Ms8M"/>
+</div>
+<div>
+<h1 class="text-lg font-black text-[#001855] dark:text-white leading-tight">ARCHIVO SOBERANO</h1>
+<p class="text-[0.65rem] font-inter uppercase tracking-widest text-slate-500">Gestión Territorial</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-[#001855] dark:text-white font-bold shadow-sm font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="contacts">contacts</span>
+<span>Padrón</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span>Territorios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Referentes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Reportes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Gestión Administrativa</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/20">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-72 min-h-screen pb-20">
+<!-- Top Navigation Anchor -->
+<header class="flex justify-between items-center w-full px-8 py-3 sticky top-0 z-30 bg-[#f8f9fb] dark:bg-slate-900 duration-200 ease-in-out">
+<div class="flex items-center gap-2">
+<span class="text-slate-400 text-sm font-medium">Padrón Nacional</span>
+<span class="material-symbols-outlined text-slate-300 text-sm" data-icon="chevron_right">chevron_right</span>
+<span class="text-[#001855] dark:text-blue-400 text-sm font-semibold">Ficha Detalle de Afiliado</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-500 group-hover:text-primary transition-colors cursor-pointer" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant/30">
+<div class="text-right">
+<p class="text-xs font-bold text-[#001855] dark:text-white">Admin Soberano</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">Nivel Central</p>
+</div>
+<img alt="Avatar del Administrador" class="w-8 h-8 rounded-full bg-surface-container-high shadow-sm" data-alt="minimalist professional avatar for a government administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTYz4euu1CrZo_S7AI49_pmwCD-6PK6VAMzqY2BkadbWt17DG7PZIiHaLQF-RNAv5EQWm-iD1LtQHcE5gZ7hFMN59Sw5K0nPo7A7uVsAGUWC62s5WFudrZdg97s9fWGm9KEayZBIfqQ8W5nKFyfJTz9HIFpyhm8a8nIoyUC1ourVCYXx2K8B55vG33UCkd6YioAMzl9Uaij_RejHw0BHBIQ4MZrOObQYvhdIpU8Wzix61IUiUp-JzD1zjRMjilyQBOS5QbArtdHAgh"/>
+</div>
+</div>
+</header>
+<!-- Detailed Header Section -->
+<section class="px-10 py-8 bg-surface-container-low">
+<div class="flex items-end justify-between gap-6">
+<div class="flex gap-6 items-start">
+<div class="w-24 h-24 bg-surface-container-lowest p-1 shadow-sm">
+<img alt="Afiliado" class="w-full h-full object-cover" data-alt="Professional portrait of an adult male in formal attire with neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpVln52CLbqbZvHTIhtt5vfYyoqSxAtI4kLfG6gG07EYaaTjGSiW7_K0M3RtMMglY90w-FgGonKiJluNIJ2iG0il66RlrB9yWqm-05yd_aEHO1tjZcUxhmPkop90_8pKGJmZvtquLXis5Ihd78-BJp0d45R0-dNrPXGtiRsP48XmJz0zQpe7pRX4KKwMZ9Jo466koc31smeS-E3acc0cj1YkOYI8QBUA7S0mNtgpwKtgyzk0xnFlkbfULc8dbJUY2cEtm6nehHObNP"/>
+</div>
+<div>
+<h2 class="text-4xl font-extrabold text-primary tracking-tight mb-2">LUIS ALBERTO GIMÉNEZ RUIZ</h2>
+<div class="flex items-center gap-4">
+<span class="bg-primary/10 text-primary px-3 py-1 text-[0.65rem] font-bold uppercase tracking-widest">Activo Institucional</span>
+<span class="text-on-surface-variant flex items-center gap-1 text-xs">
+<span class="material-symbols-outlined text-sm" data-icon="fingerprint">fingerprint</span>
+                                C.I. 3.456.789
+                            </span>
+<span class="text-on-surface-variant flex items-center gap-1 text-xs">
+<span class="material-symbols-outlined text-sm" data-icon="cake">cake</span>
+                                45 Años
+                            </span>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-high text-on-surface px-6 py-2.5 text-xs font-bold uppercase tracking-wider flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="print">print</span>
+                        Imprimir Ficha
+                    </button>
+<button class="bg-primary text-white px-6 py-2.5 text-xs font-bold uppercase tracking-wider flex items-center gap-2 hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+                        Editar Registro
+                    </button>
+</div>
+</div>
+</section>
+<!-- Main Dashboard Grid -->
+<div class="px-10 py-8 grid grid-cols-12 gap-8 items-start">
+<!-- Left Column: Personal Data & Geography -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Info Card -->
+<div class="bg-surface-container-lowest p-6 shadow-sm">
+<h3 class="label-md text-xs font-bold text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/10 pb-3 mb-4">Datos de Filiación</h3>
+<div class="space-y-4">
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-tighter">Dirección Residencia</p>
+<p class="text-sm font-medium text-primary">Avda. Mcal. López c/ Kubitschek No. 1240</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-tighter">Departamento</p>
+<p class="text-sm font-medium text-primary">Central</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-tighter">Distrito</p>
+<p class="text-sm font-medium text-primary">Asunción</p>
+</div>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-tighter">Teléfono Principal</p>
+<p class="text-sm font-medium text-primary">+595 981 123 456</p>
+</div>
+</div>
+</div>
+<!-- Geography Card -->
+<div class="bg-surface-container-lowest p-6 shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<h3 class="label-md text-xs font-bold text-on-surface-variant uppercase tracking-widest">Ubicación Territorial</h3>
+<span class="bg-secondary/10 text-secondary text-[10px] font-black px-2 py-0.5">ZONA 4-B</span>
+</div>
+<div class="aspect-video w-full bg-surface-container mb-4 overflow-hidden">
+<img alt="Mapa de ubicación" class="w-full h-full object-cover" data-alt="Clean minimal grayscale map showing an urban street grid of Asuncion Paraguay with a single blue pin marker" data-location="Asunción, Paraguay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUOrT9xPK3Hh2PsO86j0j2-Ukb3Y5DBVtEz9mwHaLZNsb43FghpfyXEo5GPY-TW9ewIonLAEMon2WnN64YpYlchwfpQR7CHbUIsR3LnAXBSJAdkSChQ1mkysDZaRKwzGe3d9_85ez6amZq_VtvlQSFJlAh9Pq43lZm4O4avfPVT8VqttOt0hM4bEp7vIjovWLQJpjrLWNdHAq8DNuq05mJD_yOtRqme39mNh7uigNlTIyjRC4KzVnc-_9QCFAFk_kiGnkbCHvh3f3L"/>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low">
+<span class="material-symbols-outlined text-primary" data-icon="person_pin">person_pin</span>
+<div>
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-tighter">Referente Asignado</p>
+<p class="text-xs font-bold text-primary">Lic. Carlos Villalba</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance">account_balance</span>
+<div>
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-tighter">Punto de Votación</p>
+<p class="text-xs font-bold text-primary">Colegio Nacional de la Capital</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Central Column: Timeline & Notes -->
+<div class="col-span-12 lg:col-span-5 space-y-8">
+<!-- Timeline Section -->
+<div class="bg-surface-container-lowest p-8 shadow-sm">
+<h3 class="label-md text-xs font-bold text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/10 pb-4 mb-8">Trazabilidad de Gestión</h3>
+<div class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:h-full before:w-0.5 before:bg-surface-container">
+<!-- Timeline Item 1 -->
+<div class="relative flex gap-8">
+<div class="absolute left-0 mt-1 flex h-10 w-10 items-center justify-center rounded-full bg-primary-container text-on-primary-container ring-8 ring-white">
+<span class="material-symbols-outlined text-sm" data-icon="task_alt">task_alt</span>
+</div>
+<div class="ml-12">
+<p class="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Hoy, 10:30 AM</p>
+<h4 class="text-sm font-bold text-primary mb-1">Visita Técnica Realizada</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Se constata domicilio y se actualizan datos de contacto. Afiliado manifiesta interés en programas de capacitación.</p>
+<div class="mt-2 flex gap-2">
+<span class="text-[10px] bg-surface-container-high px-2 py-0.5 text-on-surface-variant">OPERADOR: CVILLALBA</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative flex gap-8">
+<div class="absolute left-0 mt-1 flex h-10 w-10 items-center justify-center rounded-full bg-surface-container text-slate-400 ring-8 ring-white">
+<span class="material-symbols-outlined text-sm" data-icon="call">call</span>
+</div>
+<div class="ml-12">
+<p class="text-[10px] font-black text-slate-400 uppercase tracking-tighter">14 Mar, 2024</p>
+<h4 class="text-sm font-bold text-primary mb-1">Contacto Telefónico</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Llamada de seguimiento institucional. No se registran novedades.</p>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative flex gap-8">
+<div class="absolute left-0 mt-1 flex h-10 w-10 items-center justify-center rounded-full bg-surface-container text-slate-400 ring-8 ring-white">
+<span class="material-symbols-outlined text-sm" data-icon="person_add">person_add</span>
+</div>
+<div class="ml-12">
+<p class="text-[10px] font-black text-slate-400 uppercase tracking-tighter">02 Ene, 2024</p>
+<h4 class="text-sm font-bold text-primary mb-1">Alta en Registro Territorial</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Incorporación formal al padrón territorial. Asignación inicial a la Zona 4-B.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Notes Area -->
+<div class="bg-surface-container-lowest p-8 shadow-sm">
+<h3 class="label-md text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">Notas y Observaciones</h3>
+<div class="p-4 bg-yellow-50 border-l-4 border-yellow-400 mb-4">
+<p class="text-xs italic text-on-surface leading-relaxed">"Solicitó información específica sobre el programa de becas para su hijo de 18 años. Pendiente enviar material informativo en la próxima visita."</p>
+<p class="text-[10px] mt-2 font-bold text-yellow-800 uppercase">— Nota de Referente (15/03/24)</p>
+</div>
+<textarea class="w-full bg-surface-container-low border-0 text-xs p-4 focus:ring-1 focus:ring-primary h-24 placeholder:italic" placeholder="Agregar nueva nota administrativa..."></textarea>
+<div class="flex justify-end mt-2">
+<button class="bg-primary text-white px-4 py-2 text-[10px] font-bold uppercase tracking-widest hover:opacity-90">Guardar Nota</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Quick Actions & Status -->
+<div class="col-span-12 lg:col-span-3 space-y-6">
+<div class="bg-primary p-6 text-white shadow-lg">
+<h3 class="text-xs font-black uppercase tracking-widest mb-6 border-b border-white/20 pb-2">Acciones de Gestión</h3>
+<div class="grid grid-cols-1 gap-3">
+<button class="w-full flex items-center justify-between bg-white/10 hover:bg-white/20 px-4 py-4 transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="home_health">home_health</span>
+<span class="text-xs font-bold uppercase tracking-wider">Registrar Visita</span>
+</div>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="w-full flex items-center justify-between bg-white/10 hover:bg-white/20 px-4 py-4 transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="sync_alt">sync_alt</span>
+<span class="text-xs font-bold uppercase tracking-wider">Reasignar Zona</span>
+</div>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="w-full flex items-center justify-between bg-white/10 hover:bg-white/20 px-4 py-4 transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="report_problem">report_problem</span>
+<span class="text-xs font-bold uppercase tracking-wider">Marcar Pendiente</span>
+</div>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 shadow-sm">
+<h3 class="label-md text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">Estado de Documentación</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs text-on-surface-variant">Copia de C.I.</span>
+<span class="material-symbols-outlined text-green-600 text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-on-surface-variant">Comprobante de Domicilio</span>
+<span class="material-symbols-outlined text-green-600 text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-on-surface-variant">Ficha de Inscripción</span>
+<span class="material-symbols-outlined text-slate-300 text-sm" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-outline-variant text-[10px] font-bold uppercase tracking-widest text-on-surface-variant hover:bg-surface-container transition-colors">
+                        Gestionar Documentos
+                    </button>
+</div>
+<div class="bg-secondary text-white p-6 shadow-sm relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-xs font-black uppercase tracking-widest mb-2">Alerta de Seguimiento</h3>
+<p class="text-xs text-white/90 leading-tight">Próxima visita recomendada antes del 30 de Abril para validación de datos anual.</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-2 -right-2 text-6xl text-white/10" data-icon="priority_high">priority_high</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Global FAB for quick interaction (only on specific screens per rule, here focused on action) -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="bg-primary text-white w-14 h-14 shadow-2xl flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</body></html>

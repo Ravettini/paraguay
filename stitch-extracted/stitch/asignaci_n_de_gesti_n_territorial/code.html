@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Asignación de Afiliados y Territorios - Soberano Territorial</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f8f9fb",
+                      "surface-container-low": "#f2f4f6",
+                      "on-tertiary-fixed": "#001849",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#093cab",
+                      "outline": "#737780",
+                      "inverse-surface": "#2d3133",
+                      "surface-container-high": "#e6e8ea",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#f8f9fb",
+                      "on-primary-fixed": "#00164f",
+                      "tertiary-fixed": "#dae2ff",
+                      "background": "#f8f9fb",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#3056c4",
+                      "secondary-fixed-dim": "#ffb4a8",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#b6c4ff",
+                      "on-surface-variant": "#43474f",
+                      "secondary-fixed": "#ffdad5",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#002a84",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "secondary-container": "#dd3123",
+                      "on-surface": "#191c1e",
+                      "on-secondary-fixed": "#410000",
+                      "surface-container": "#eceef0",
+                      "on-primary-container": "#7796ff",
+                      "tertiary": "#001a4e",
+                      "tertiary-fixed-dim": "#b2c5ff",
+                      "on-background": "#191c1e",
+                      "inverse-primary": "#b6c4ff",
+                      "surface-dim": "#d8dadc",
+                      "on-error-container": "#93000a",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-tertiary-fixed-variant": "#2d447f",
+                      "outline-variant": "#c3c6d1",
+                      "on-secondary-fixed-variant": "#930001",
+                      "secondary": "#b8120b",
+                      "inverse-on-surface": "#eff1f3",
+                      "tertiary-container": "#16306a",
+                      "primary": "#001855",
+                      "on-tertiary-container": "#839adb",
+                      "primary-fixed": "#dce1ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Inter"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          }
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar (Authority Source) -->
+<aside class="flex flex-col fixed left-0 top-0 h-full p-6 bg-[#f2f4f6]/90 dark:bg-slate-950/90 backdrop-blur-md h-screen w-72 border-r-0 z-50">
+<div class="mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-sm">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-[#001855] dark:text-white leading-none">Archivo Soberano</h1>
+<p class="text-[0.65rem] font-inter uppercase tracking-[0.15em] text-slate-500 mt-1">Gestión Territorial</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">map</span>
+<span>Territorios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Referentes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-[#001855] dark:text-white font-bold shadow-sm font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">contacts</span>
+<span>Padrón</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Reportes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Gestión Administrativa</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/10 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 font-inter text-[0.875rem] uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar (Authority Source) -->
+<header class="flex justify-between items-center w-full px-8 py-3 sticky top-0 z-40 bg-[#f8f9fb] dark:bg-slate-900 duration-200 ease-in-out">
+<div class="flex items-center gap-6">
+<h2 class="text-xl font-bold tracking-tighter text-[#001855] dark:text-white">Asignación de Afiliados</h2>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-[#001855] dark:text-white font-semibold border-b-2 border-[#001855] font-inter tracking-tight text-sm py-1" href="#">Operación Actual</a>
+<a class="text-slate-500 dark:text-slate-400 font-inter tracking-tight text-sm hover:bg-[#f2f4f6] dark:hover:bg-slate-800 transition-colors px-2 py-1" href="#">Historial</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<input class="bg-surface-container-low border-none text-sm px-4 py-2 w-64 focus:ring-1 focus:ring-primary" placeholder="Buscar por CI o Nombre..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-slate-400 text-sm">search</span>
+</div>
+<button class="p-2 text-[#001855] hover:bg-[#f2f4f6] rounded-sm transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant/30">
+<div class="text-right">
+<p class="text-xs font-bold text-primary">Admin Central</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">Asunción, PY</p>
+</div>
+<img alt="Avatar del Administrador" class="w-8 h-8 rounded-full object-cover grayscale brightness-90 border border-outline-variant/30" data-alt="portrait of a professional government official in a suit with a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4O2XWUv7uzjv8t_vbdKoN9EIi1lTIQtyIbM5yiN-bauIN26AtoQ1Vu7cDFE10CSqTh4oa8F81JwW6cYWomSUQLdpZiHAOz5wfcQ2viZicpTFBYkiC0Ub8-NGofFw-03iFg-8074pj7Zu2Sb9AUhRmmgfHTL74UhQG8rxKZnMJu11YtH3GVR1pL1apyc3Pal8D_i6Aq3xwF7VYnF-zHH8ftzyGSqhOj-okt1WWOA45KBeZK-eacP79O2ABbhR4IknuF5Gaso9CYG19"/>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8 max-w-7xl mx-auto w-full">
+<!-- Bento Grid Header: Statistics & Focus -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="col-span-1 md:col-span-1 bg-surface-container-lowest p-6 flex flex-col justify-between min-h-[140px] relative overflow-hidden group">
+<div class="z-10">
+<p class="text-[0.65rem] font-inter uppercase tracking-[0.15em] text-on-surface-variant font-bold">Sin Asignar</p>
+<h3 class="text-3xl font-black text-primary mt-2">1,284</h3>
+</div>
+<div class="z-10 flex items-center gap-1 text-[0.65rem] text-secondary font-bold">
+<span class="material-symbols-outlined text-xs">priority_high</span>
+<span>Requiere acción inmediata</span>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-[100px]">person_off</span>
+</div>
+</div>
+<div class="col-span-1 md:col-span-1 bg-surface-container-lowest p-6 flex flex-col justify-between min-h-[140px]">
+<div>
+<p class="text-[0.65rem] font-inter uppercase tracking-[0.15em] text-on-surface-variant font-bold">Territorios Activos</p>
+<h3 class="text-3xl font-black text-primary mt-2">24</h3>
+</div>
+<div class="flex items-center gap-1 text-[0.65rem] text-primary/60 font-medium">
+<span>Cobertura: 92%</span>
+</div>
+</div>
+<div class="col-span-1 md:col-span-2 bg-primary p-6 text-white flex justify-between items-center bg-gradient-to-br from-[#001855] to-[#002a84]">
+<div>
+<p class="text-[0.65rem] font-inter uppercase tracking-[0.15em] opacity-70 font-bold">Próximo Referente Sugerido</p>
+<h3 class="text-xl font-bold mt-1">Lic. Carlos Fernández</h3>
+<p class="text-sm opacity-80 font-light mt-1">Zona: San Lorenzo - Carga Actual: 45%</p>
+</div>
+<button class="bg-white text-primary text-[0.7rem] px-4 py-2 font-black uppercase tracking-widest hover:bg-slate-100 transition-colors">
+                        Auto-Asignar
+                    </button>
+</div>
+</section>
+<!-- Main Assignment Engine -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Source (Unassigned) -->
+<div class="lg:col-span-4 space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-black uppercase tracking-widest text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">list_alt</span>
+                            Cola de Asignación
+                        </h3>
+<div class="flex items-center gap-2">
+<button class="text-[0.65rem] font-bold text-primary hover:underline">Filtrar Zona</button>
+</div>
+</div>
+<div class="space-y-3 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
+<!-- Unassigned Item Card -->
+<div class="bg-surface-container-lowest p-4 hover:bg-surface-container-low transition-colors cursor-pointer group border-l-4 border-transparent hover:border-primary">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-bold text-on-surface">Elena Maria Duarte</h4>
+<p class="text-xs text-on-surface-variant">C.I. 4.123.558</p>
+</div>
+<span class="text-[0.65rem] bg-surface-container px-2 py-1 text-on-surface-variant font-bold uppercase tracking-tighter">San Lorenzo</span>
+</div>
+<div class="mt-3 flex items-center justify-between">
+<p class="text-[0.65rem] text-slate-500 italic">Pendiente desde hace 4h</p>
+<input class="w-4 h-4 text-primary border-outline-variant focus:ring-0 rounded-none" type="checkbox"/>
+</div>
+</div>
+<!-- Repeat Unassigned Items -->
+<div class="bg-surface-container-lowest p-4 hover:bg-surface-container-low transition-colors cursor-pointer group border-l-4 border-transparent hover:border-primary">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-bold text-on-surface">Hugo Rafael Benítez</h4>
+<p class="text-xs text-on-surface-variant">C.I. 3.882.114</p>
+</div>
+<span class="text-[0.65rem] bg-surface-container px-2 py-1 text-on-surface-variant font-bold uppercase tracking-tighter">Luque</span>
+</div>
+<div class="mt-3 flex items-center justify-between">
+<p class="text-[0.65rem] text-slate-500 italic">Pendiente desde hace 2d</p>
+<input class="w-4 h-4 text-primary border-outline-variant focus:ring-0 rounded-none" type="checkbox"/>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 hover:bg-surface-container-low transition-colors cursor-pointer group border-l-4 border-transparent hover:border-primary">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-bold text-on-surface">Beatriz Solis</h4>
+<p class="text-xs text-on-surface-variant">C.I. 5.001.229</p>
+</div>
+<span class="text-[0.65rem] bg-surface-container px-2 py-1 text-on-surface-variant font-bold uppercase tracking-tighter">San Lorenzo</span>
+</div>
+<div class="mt-3 flex items-center justify-between">
+<p class="text-[0.65rem] text-slate-500 italic">Pendiente desde hace 1h</p>
+<input class="w-4 h-4 text-primary border-outline-variant focus:ring-0 rounded-none" type="checkbox"/>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 opacity-60">
+<p class="text-[0.7rem] text-center py-4 font-inter uppercase tracking-[0.2em] text-slate-400">+ 1,281 registros más</p>
+</div>
+</div>
+</div>
+<!-- Middle Column: Action / Assignment Logic -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-lowest p-8 border-t-4 border-primary shadow-sm">
+<div class="text-center mb-6">
+<span class="material-symbols-outlined text-4xl text-primary/20">sync_alt</span>
+<h3 class="text-lg font-black text-on-surface mt-4 tracking-tight">Procesar Asignación</h3>
+<p class="text-xs text-on-surface-variant mt-2 px-4">Seleccione los afiliados de la izquierda y arrastre o confirme para el referente seleccionado.</p>
+</div>
+<div class="space-y-6 pt-6 border-t border-outline-variant/10">
+<div class="p-4 bg-surface-container-low border-l-2 border-primary">
+<p class="text-[0.65rem] font-inter uppercase tracking-widest text-primary font-bold">Estado de Selección</p>
+<div class="flex justify-between items-end mt-2">
+<span class="text-2xl font-black text-on-surface">3</span>
+<span class="text-xs text-on-surface-variant mb-1">Afiliados marcados</span>
+</div>
+</div>
+<button class="w-full bg-primary text-white py-4 font-black uppercase tracking-[0.2em] text-xs hover:bg-primary-container transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+                                Ejecutar Movimiento
+                            </button>
+<button class="w-full bg-surface-container-high text-on-surface py-4 font-black uppercase tracking-[0.2em] text-xs hover:bg-surface-variant transition-all">
+                                Cancelar Todo
+                            </button>
+</div>
+</div>
+<!-- Distribution Insight -->
+<div class="bg-surface-container-lowest p-6">
+<h4 class="text-[0.65rem] font-black uppercase tracking-widest text-on-surface-variant mb-4">Meta de Carga Semanal</h4>
+<div class="w-full h-1 bg-surface-container-low mb-1">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+<div class="flex justify-between text-[0.65rem] font-bold text-on-surface-variant">
+<span>Avance Global</span>
+<span>65% (8.2k / 12k)</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Destination (Referent Selector) -->
+<div class="lg:col-span-4 space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-black uppercase tracking-widest text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">person_pin</span>
+                            Referente de Destino
+                        </h3>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-slate-400">filter_list</span>
+</div>
+</div>
+<div class="space-y-4 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
+<!-- Referent Card - Selected State -->
+<div class="bg-white p-5 border-l-4 border-primary ring-1 ring-black/5 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close-up of a middle-aged man with short hair and glasses wearing a professional collared shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu2AmRbUiqIcC_Mt44Fx3-kl99g8l0yhSsxVDMkxXUC0P3F-A-vEz86j9SRjjzSs_GIcYAQhzBK9JDQ86m6Ldesa28D1hT7BvYk2vE9iswoRBJE83Cqh04-Z3kox3307tGBP219Us6boaOO1QH2AqvuUH9ustnUHB7N6prZY7UfAwGNd5fWhdT1gaVB6ObPXjnl1d58zAxscHuoVKAoc6pDGKl1_b56xO9iQlUAqa26PMIpwIHEzlfyGgcukFbr60SIPwTQqj5Kgum"/>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-black text-on-surface">Lic. Carlos Fernández</h4>
+<p class="text-[0.65rem] text-on-surface-variant uppercase font-bold tracking-tighter">Zona 4 - Central Norte</p>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="mt-6">
+<div class="flex justify-between items-center mb-1">
+<p class="text-[0.65rem] font-inter uppercase tracking-widest text-slate-500 font-bold">Carga Actual</p>
+<span class="text-[0.65rem] font-black text-primary">45%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low">
+<div class="bg-primary h-full w-[45%]"></div>
+</div>
+<p class="text-[0.6rem] text-on-surface-variant mt-2 font-medium">82/180 Afiliados asignados</p>
+</div>
+</div>
+<!-- Referent Card - Default -->
+<div class="bg-surface-container-lowest p-5 hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high flex items-center justify-center overflow-hidden grayscale">
+<img class="w-full h-full object-cover opacity-80" data-alt="professional woman with tied hair in a business attire smiling subtly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc4G96UK06FWWKygfTCbi9dUnNyYqIDpo8wjge-M4g8DhpKED-B5MI6ipuRol_u7ctcMtNSIETcq95x0yMTYwGHLmsJxRx6rUJL-mTBGMgCoqBNty5RcHM2Dl7M9w7UhFVxbvEDwk47E04nC7lwOODBDQHM1CfQHArYVs7zaGIk7HwwH4YRyjIJG7xx6pamdHnuhQUIGonAxg3qfeVDZVCJDGkSSLKUBouQnTo-S7vbBm43AAQi1WHbxAE1NxDBbIrQsXmYR0EgTy7"/>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-black text-on-surface">Dra. Mirtha Villalba</h4>
+<p class="text-[0.65rem] text-on-surface-variant uppercase font-bold tracking-tighter">Zona 1 - Asunción Sur</p>
+</div>
+</div>
+<div class="mt-6">
+<div class="flex justify-between items-center mb-1">
+<p class="text-[0.65rem] font-inter uppercase tracking-widest text-slate-500 font-bold">Carga Actual</p>
+<span class="text-[0.65rem] font-black text-secondary">88%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low">
+<div class="bg-secondary h-full w-[88%]"></div>
+</div>
+<p class="text-[0.6rem] text-secondary mt-2 font-black uppercase tracking-tighter">Capacidad casi agotada</p>
+</div>
+</div>
+<!-- Referent Card - Default -->
+<div class="bg-surface-container-lowest p-5 hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high flex items-center justify-center overflow-hidden grayscale">
+<img class="w-full h-full object-cover opacity-80" data-alt="headshot of a hispanic man with short dark hair and a serious professional expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8LbzmnQPjt95Rw75p--dznLylYXXM21Vgl8g5QOLbywQAeOD9jC5GiuhdQydijU2M-qRKaud_27xRKSFSwo0y0aaTaw3UhPVof5z5I8t6PGL0DuSrQAZRVedRezKvrs29Uc_vu8h7BspswSDaodZMF0kMZHl9FVSW8AXFScIwWxpWhuF5vosn9F_a_QgwNIhv9Hptdw2tQ0Q0dCDicljv6iOSgUhX7S0lB2Xqq_3mWvmenf4KXGUMUBqgchde-QQtCbEQJvfTsbsY"/>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-black text-on-surface">Ing. Pedro Gómez</h4>
+<p class="text-[0.65rem] text-on-surface-variant uppercase font-bold tracking-tighter">Zona 9 - Luque</p>
+</div>
+</div>
+<div class="mt-6">
+<div class="flex justify-between items-center mb-1">
+<p class="text-[0.65rem] font-inter uppercase tracking-widest text-slate-500 font-bold">Carga Actual</p>
+<span class="text-[0.65rem] font-black text-primary">12%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low">
+<div class="bg-primary h-full w-[12%]"></div>
+</div>
+<p class="text-[0.6rem] text-on-surface-variant mt-2 font-medium">Recomendado para nuevas cargas</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Map Information (Ghost Border Rule) -->
+<section class="mt-12">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h3 class="text-lg font-black text-on-surface tracking-tight">Densidad Territorial: San Lorenzo</h3>
+<p class="text-sm text-on-surface-variant font-light">Concentración de afiliados sin asignar por cuadrante.</p>
+</div>
+<button class="flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-primary">
+<span class="material-symbols-outlined text-sm">fullscreen</span>
+                        Expandir Mapa
+                    </button>
+</div>
+<div class="aspect-[21/7] w-full bg-surface-container-low rounded-lg relative overflow-hidden border border-outline-variant/10">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-40" data-alt="abstract stylized aerial map showing street grids and color-coded zones in shades of blue and gray with professional UI markers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvGSbv5TK405sM6Oc8UsfoHqvrHOZOULGPnLdpWbe7pgqK85zlknkG1Dak70xM2YCFF8lrn19pCcuPYLRHekYQ2DucsenAjPPLd3YfhrZyjXLbsgVs7s-mkgQ6Jia8Afs7hFulXkq41KY2pl1A4ZVShIP8vjrfR4SlQviRqvy39tZ7B47eK8pWAk3F-IuWL5_C4ycj2GmUMfPE6xG_-AFECbyjF4ItiAnTFBvINguW8AeG7A9CJDbMM4Nd5wIeM3tV2Ap2BC5rbfUX"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-white/90 backdrop-blur-sm p-4 shadow-xl border border-outline-variant/20 max-w-xs">
+<p class="text-[0.65rem] font-inter uppercase tracking-widest text-primary font-bold mb-2">Punto Crítico</p>
+<h4 class="text-sm font-bold text-on-surface">Barrio San Miguel</h4>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">422 afiliados concentrados en un radio de 500m. Se recomienda asignar a referente local de zona 4.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Administrative -->
+<footer class="mt-auto px-8 py-6 bg-surface-container text-[0.65rem] text-slate-500 font-inter uppercase tracking-[0.2em] flex justify-between items-center">
+<p>© 2024 Archivo Soberano - Sistema de Gestión Territorial de la Nación</p>
+<div class="flex gap-6">
+<a class="hover:text-primary" href="#">Manual de Usuario</a>
+<a class="hover:text-primary" href="#">Soporte Técnico</a>
+<span class="text-on-surface font-black">v2.4.8-Stable</span>
+</div>
+</footer>
+</main>
+<!-- Success Modal Overlay (Simulated) -->
+<div class="hidden fixed inset-0 z-[60] bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="bg-white max-w-sm w-full p-8 text-center shadow-2xl">
+<div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="material-symbols-outlined text-3xl text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="text-xl font-black text-on-surface tracking-tight">Operación Completada Exitosamente</h3>
+<p class="text-sm text-on-surface-variant mt-4 leading-relaxed">Los 3 afiliados han sido removidos de la cola de espera y vinculados al registro del Lic. Carlos Fernández.</p>
+<button class="mt-8 w-full bg-primary text-white py-3 font-black uppercase tracking-[0.2em] text-xs">Continuar Gestión</button>
+</div>
+</div>
+</body></html>

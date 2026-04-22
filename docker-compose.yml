@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ast-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ast
+      POSTGRES_PASSWORD: ast_dev_secret
+      POSTGRES_DB: archivo_soberano
+    # 5433 en el host evita choque con otro Postgres en 5432 (instalación local u otro contenedor)
+    ports:
+      - "5433:5432"
+    volumes:
+      - ast_pgdata:/var/lib/postgresql/data
+
+volumes:
+  ast_pgdata:

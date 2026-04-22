@@ -1,0 +1,22 @@
+{
+  "name": "archivo-soberano-territorial",
+  "private": true,
+  "packageManager": "pnpm@9.14.4",
+  "scripts": {
+    "install:all": "pnpm install",
+    "dev": "concurrently -n web,api -c cyan,magenta \"pnpm --filter @ast/web dev\" \"pnpm --filter @ast/api dev\"",
+    "dev:web": "pnpm --filter @ast/web dev",
+    "dev:api": "pnpm --filter @ast/api dev",
+    "build": "pnpm --filter @ast/shared build && pnpm --filter @ast/api build && pnpm --filter @ast/web build",
+    "db:migrate": "pnpm --filter @ast/api prisma:migrate",
+    "db:push": "pnpm --filter @ast/api prisma:push",
+    "db:seed": "pnpm --filter @ast/api prisma:seed",
+    "db:generate": "pnpm --filter @ast/api prisma:generate",
+    "test": "pnpm --filter @ast/api test && pnpm --filter @ast/web test",
+    "lint": "pnpm --filter @ast/api lint && pnpm --filter @ast/web lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2"
+  }
+}
